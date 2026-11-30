@@ -1,0 +1,7 @@
+dist-newstyle/
+.ghc.environment.*
+*.hi
+*.o
+
+# Puzzle inputs. Delete this line if you'd rather sync them through the (private) repo.
+inputs/

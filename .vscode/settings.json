@@ -1,0 +1,11 @@
+{
+  "haskell.manageHLS": "PATH",
+  "haskell.formattingProvider": "ormolu",
+  "[haskell]": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "files.exclude": {
+    "dist-newstyle": true
+  }
+}

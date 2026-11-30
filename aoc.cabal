@@ -1,0 +1,52 @@
+cabal-version:      3.0
+name:               aoc
+version:            0.1.0.0
+synopsis:           Advent of Code 2026 in Haskell
+build-type:         Simple
+
+common shared
+    default-language: GHC2021
+    ghc-options:      -Wall -Wno-unused-matches -Wno-unused-imports
+    default-extensions:
+        LambdaCase
+        MultiWayIf
+        OverloadedStrings
+        RecordWildCards
+    build-depends:
+        base >=4 && <5,
+        containers,
+        split
+
+library
+    import:           shared
+    hs-source-dirs:   src
+    exposed-modules:
+        Days
+        Day01
+        Day02
+        Day03
+        Day04
+        Day05
+        Day06
+        Day07
+        Day08
+        Day09
+        Day10
+        Day11
+        Day12
+
+executable aoc
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          Main.hs
+    build-depends:    aoc
+    ghc-options:      -O2
+
+test-suite spec
+    import:           shared
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    build-depends:
+        aoc,
+        hspec

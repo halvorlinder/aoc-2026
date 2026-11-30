@@ -1,0 +1,6 @@
+packages: .
+
+-- Pin the compiler so every machine builds (and HLS analyses) with the same GHC.
+-- Change this to the version `ghcup list` marks as recommended, and keep it in
+-- sync with what you install via ghcup on each machine.
+with-compiler: ghc-9.12.2
