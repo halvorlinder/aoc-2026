@@ -22,6 +22,7 @@ library
     hs-source-dirs:   src
     exposed-modules:
         Days
+        Parse
         Day01
         Day02
         Day03
