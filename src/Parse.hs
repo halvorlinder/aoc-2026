@@ -36,7 +36,7 @@ module Parse
 where
 
 import Data.Map.Strict (Map, split)
-import Data.Char (isSpace)
+import Data.Char (isSpace, isDigit, digitToInt)
 import Data.List (dropWhileEnd, find, intercalate)
 import Data.List.Split
 
@@ -74,26 +74,26 @@ splitOnce delim input =
 --
 -- > ints "p=-3,12 v=4,-5" == [-3, 12, 4, -5]
 ints :: String -> [Int]
-ints = undefined
+ints = map read . filter (any isDigit) . words . map (\c -> if isDigit c || c == '-' then c else ' ')
 
 -- | Like 'ints', but '-' is just a separator. Use it where dashes are ranges,
 -- not minus signs.
 --
 -- > naturals "11-22,95-115" == [11, 22, 95, 115]
 naturals :: String -> [Int]
-naturals = undefined
+naturals = map read . words . map (\c -> if isDigit c then c else ' ')
 
 -- | Each digit character as its own number, skipping everything else.
 --
 -- > digits "9081\n" == [9, 0, 8, 1]
 digits :: String -> [Int]
-digits = undefined
+digits = map digitToInt . filter isDigit
 
 -- | 'ints' on each non-empty line.
 --
 -- > intLines "1 2\n-3 4\n" == [[1, 2], [-3, 4]]
 intLines :: String -> [[Int]]
-intLines = undefined
+intLines = map ints . filter (not . all isSpace) . splitOn "\n"
 
 -- * Grids
 
