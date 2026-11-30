@@ -39,7 +39,8 @@ executable aoc
     import:           shared
     hs-source-dirs:   app
     main-is:          Main.hs
-    build-depends:    aoc
+    other-modules:    Fetch
+    build-depends:    aoc, directory, process
     ghc-options:      -O2
 
 test-suite spec

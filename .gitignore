@@ -5,3 +5,6 @@ dist-newstyle/
 
 # Puzzle inputs. Delete this line if you'd rather sync them through the (private) repo.
 inputs/
+
+# Secret: your adventofcode.com session cookie (one per machine)
+.aoc-session

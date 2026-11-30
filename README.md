@@ -27,14 +27,22 @@
 
 4. `cabal build` (the first build downloads dependencies and takes a while).
 
+5. Save your AoC session cookie so inputs download automatically. Log in at
+   adventofcode.com, open dev tools → Application/Storage → Cookies, copy the value of
+   `session`, and save it in `.aoc-session` in the repo root (gitignored). It lasts
+   about a month; when downloads start failing with a 400, copy a fresh one.
+
 ## Daily workflow
 
 ```bash
-# save the input from https://adventofcode.com/2026/day/N/input as inputs/dayNN.txt
-cabal run aoc -- 1            # run day 1 on inputs/day01.txt
-cabal run aoc -- 1 other.txt  # run day 1 on another file
-cabal test                    # check the examples in test/Spec.hs
+cabal run aoc -- 1            # real input; downloads inputs/day01.txt on first run
+cabal run aoc -- 1 example    # example; first code block on the puzzle page -> inputs/day01.example.txt
+cabal run aoc -- 1 other.txt  # any file
+cabal test                    # check examples + expected answers in test/Spec.hs
 ```
+
+The example download grabs the first code block on the puzzle page. That is the example
+almost every day; if not, edit `inputs/dayNN.example.txt` by hand.
 
 Each day lives in `src/DayNN.hs` with `part1, part2 :: String -> String`.
 They are all registered in `src/Days.hs` and `aoc.cabal` already.
