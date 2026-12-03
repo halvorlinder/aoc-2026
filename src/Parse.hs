@@ -26,6 +26,7 @@ module Parse
     Pos,
     Grid,
     grid,
+    inGrid,
     gridWith,
     gridBounds,
     findAll,
@@ -114,6 +115,9 @@ grid input = (fromList gridList, rows, cols)
     rows = length ls
     cols = length $ snd $ head ls
     gridList = concatMap (\(row, line) -> zipWith (\ col char -> ((row, col), char)) [(0::Int)..] line) ls
+
+inGrid :: Int -> Int -> (Int, Int) -> Bool
+inGrid rows cols (y, x) = (y < rows) && (y >= 0) && (x < cols) && (x >= 0)
 
 -- | Like 'grid', but converts each character, for example 'Data.Char.digitToInt'
 -- for height maps, or @(== '#')@ for walls.
