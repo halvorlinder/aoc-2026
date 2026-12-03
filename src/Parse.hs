@@ -35,7 +35,7 @@ module Parse
   )
 where
 
-import Data.Map.Strict (Map, split)
+import Data.Map.Strict (Map, split, fromList)
 import Data.Char (isSpace, isDigit, digitToInt)
 import Data.List (dropWhileEnd, find, intercalate)
 import Data.List.Split
@@ -106,13 +106,20 @@ type Grid a = Map Pos a
 -- | Turn a block of text into a grid of characters.
 --
 -- > grid "ab\ncd" == fromList [((0,0),'a'), ((0,1),'b'), ((1,0),'c'), ((1,1),'d')]
-grid :: String -> Grid Char
-grid = undefined
+grid :: String -> (Grid Char, Int, Int)
+-- grid input = [((r,c), chr) | (r, line) <- zip [0..] (lines input), (c, chr) <- zip [0..] line ]
+grid input = (fromList gridList, rows, cols)
+  where
+    ls = zip [(0::Int)..] (lines input)
+    rows = length ls
+    cols = length $ snd $ head ls
+    gridList = concatMap (\(row, line) -> zipWith (\ col char -> ((row, col), char)) [(0::Int)..] line) ls
 
 -- | Like 'grid', but converts each character, for example 'Data.Char.digitToInt'
 -- for height maps, or @(== '#')@ for walls.
 gridWith :: (Char -> a) -> String -> Grid a
 gridWith = undefined
+-- gridWith coverter input = [((r,c), chr) | (r, line) <- zip [0..] (lines input), (c, chr) <- zip [0..] line ]
 
 -- | Top-left and bottom-right positions of a non-empty grid.
 --
